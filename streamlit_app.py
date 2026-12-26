@@ -8,6 +8,10 @@ CLASSES = ['glioma', 'meningioma', 'notumor', 'pituitary']
 
 @st.cache_resource
 def get_model():
+    import os, urllib.request
+    if not os.path.exists('model.keras'):
+        url = 'https://github.com/siddramunawar/brain-tumor-app/releases/download/v1/model.keras'
+        urllib.request.urlretrieve(url, 'model.keras')
     return load_model('model.keras', custom_objects={'preprocess_input': preprocess_input}, safe_mode=False, compile=False)
 
 st.title("Brain Tumor Detection")
